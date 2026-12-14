@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover cohesive color palettes and font pairings for your next creative project.">
+    <meta name="theme-color" content="#f9fafb">
+
+    <title>Hue & Type — Random Aesthetic Generator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: light;
+            --background: #f9fafb;
+            --surface: #ffffff;
+            --surface-secondary: #f3f4f6;
+            --text: #18181b;
+            --muted: #65656e;
+            --border: #e4e4e7;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --success: #166534;
+            --success-bg: #dcfce7;
+            --danger: #991b1b;
+            --danger-bg: #fee2e2;
+            --shadow: 0 4px 20px rgba(0, 0, 0, .04);
+            --radius: 18px;
+        }
+
+        html.theme-dark {
+            color-scheme: dark;
+            --background: #1e1e1e;
+            --surface: #272727;
+            --surface-secondary: #333333;
+            --text: #f4f4f5;
+            --muted: #b4b4bd;
+            --border: #424242;
+            --accent: #a5b4fc;
+            --accent-hover: #c7d2fe;
+            --success: #bbf7d0;
+            --success-bg: #14532d;
+            --danger: #fecaca;
+            --danger-bg: #7f1d1d;
+            --shadow: 0 4px 20px rgba(0, 0, 0, .15);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Source Sans 3", sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            transition: background 200ms, color 200ms;
+        }
+
+        h1, h2, h3 {
+            font-family: "Inter", sans-serif;
+            line-height: 1.25;
+            letter-spacing: -.035em;
+            margin: 0;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        button, a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        .header {
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .header-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3px;
+            width: 30px;
+            height: 30px;
+            transform: rotate(-8deg);
+        }
+
+        .brand-icon span {
+            border-radius: 5px;
+        }
+
+        .brand-icon span:nth-child(1) { background: #818cf8; }
+        .brand-icon span:nth-child(2) { background: #f9a8d4; }
+        .brand-icon span:nth-child(3) { background: #6ee7b7; }
+        .brand-icon span:nth-child(4) { background: #fcd34d; }
+
+        .brand-name {
+            font-family: "Inter", sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -.06em;
+        }
+
+        .theme-toggle {
+            border: 1px solid var(--border);
+            background: var(--surface-secondary);
+            color: var(--text);
+            border-radius: 50px;
+            padding: 7px 15px;
+            font-weight: 600;
+        }
+
+        .hero {
+            padding: 58px 0 32px;
+        }
+
+        .eyebrow {
+            font-family: "Inter", sans-serif;
+            font-size: 11px;
+            letter-spacing: .16em;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 800;
+            letter-spacing: -.055em;
+            max-width: 750px;
+        }
+
+        .hero p {
+            max-width: 640px;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 19px;
+        }
+
+        .preset-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .preset-label {
+            font-size: 14px;
+            color: var(--muted);
+            margin-right: 5px;
+        }
+
+        .preset {
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            transition: border-color 180ms, background 180ms;
+        }
+
+        .preset[aria-pressed="true"] {
+            border-color: var(--accent);
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--text);
+            padding: 11px 18px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: background 180ms, transform 180ms,
+                        border-color 180ms;
+        }
+
+        .btn:hover {
+            background: var(--surface-secondary);
+            border-color: var(--muted);
+        }
+
+        .btn:active {
+            transform: scale(.97);
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            border-color: #4f46e5;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #4338ca;
+            border-color: #4338ca;
+        }
+
+        .btn[aria-pressed="true"] {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        kbd {
+            font-family: "Inter", sans-serif;
+            font-size: 10px;
+            padding: 2px 6px;
+            border: 1px solid currentColor;
+            border-radius: 4px;
+        }
+
+        .btn kbd {
+            opacity: .85;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 290px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .results {
+            display: grid;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .card-header h2 {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .card-description {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .section-number {
+            font-family: "Inter", sans-serif;
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(min(100%, 102px), 1fr)
+            );
+            gap: 10px;
+        }
+
+        .swatch-item {
+            min-width: 0;
+        }
+
+        .swatch {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 3px;
+            width: 100%;
+            height: 170px;
+            border: 1px solid rgba(127, 127, 127, .25);
+            border-radius: 11px;
+            padding: 12px 4px;
+            transition: transform 200ms;
+        }
+
+        .swatch:hover {
+            transform: translateY(-3px);
+        }
+
+        .hex-value {
+            font-family: "Inter", monospace;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .copy-label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .contrast-list {
+            display: grid;
+            gap: 5px;
+            margin-top: 9px;
+        }
+
+        .contrast-badge {
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 5px;
+            padding: 4px 5px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .pass {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .fail {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .contrast-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        .font-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .font-detail {
+            border: 1px solid var(--border);
+            background: var(--surface-secondary);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .font-detail small {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .font-name {
+            font-size: 17px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* The preview deliberately ignores the app's dark theme. */
+        .preview {
+            background: #f7f7f5;
+            color: #18181b;
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
+            padding: clamp(22px, 5vw, 45px);
+            overflow-wrap: anywhere;
+        }
+
+        .preview-label {
+            font-family: "Inter", sans-serif;
+            color: #62626b;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            margin-bottom: 22px;
+        }
+
+        .preview h3 {
+            font-size: clamp(32px, 5vw, 58px);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -.035em;
+            margin-bottom: 16px;
+        }
+
+        .preview-subheading {
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .preview-paragraph {
+            font-size: 17px;
+            line-height: 1.75;
+            max-width: 530px;
+        }
+
+        .sample-button {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 11px 23px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .preview-strip {
+            display: flex;
+            height: 7px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .preview-strip span {
+            flex: 1;
+        }
+
+        .favorites-card {
+            padding: 20px;
+        }
+
+        .favorite-count {
+            background: var(--surface-secondary);
+            border-radius: 50px;
+            min-width: 25px;
+            text-align: center;
+            font-weight: 600;
+            padding: 2px 8px;
+            font-size: 12px;
+        }
+
+        .favorites-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .favorite-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .favorite-apply {
+            display: block;
+            width: 100%;
+            background: transparent;
+            border: 0;
+            padding: 0;
+            color: var(--text);
+            text-align: left;
+        }
+
+        .favorite-strip {
+            display: flex;
+            height: 38px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 9px;
+        }
+
+        .favorite-strip span {
+            flex: 1;
+        }
+
+        .favorite-fonts {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .favorite-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        .favorite-hint {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .delete-button {
+            border: 0;
+            background: transparent;
+            color: var(--danger);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px;
+        }
+
+        .delete-button:hover {
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            padding: 30px 5px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .export-card pre {
+            margin: 0;
+            padding: 17px;
+            background: var(--surface-secondary);
+            border-radius: 10px;
+            font: 13px/1.8 monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .footer a {
+            color: var(--accent);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translate(-50%, 15px);
+            width: max-content;
+            max-width: calc(100% - 32px);
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: #18181b;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 200ms, transform 200ms;
+            z-index: 100;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .animate-in {
+            animation: appear 220ms ease-out;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 960px) {
+            .workspace {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .favorites-list {
+                grid-template-columns: repeat(
+                    auto-fit, minmax(min(100%, 200px), 1fr)
+                );
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: calc(100% - 28px);
+            }
+
+            .hero {
+                padding-top: 36px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .toolbar {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .btn {
+                font-size: 14px;
+                padding: 10px 7px;
+            }
+
+            .toolbar kbd {
+                display: none;
+            }
+
+            .swatch {
+                height: 135px;
+            }
+
+            .palette-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .font-details {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span class="brand-name">Hue & Type</span>
+            </div>
+
+            <button
+                id="themeToggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Dark mode"
+                aria-pressed="false"
+            >☾ Dark</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" aria-labelledby="pageTitle">
+            <div class="eyebrow">Your creative playground</div>
+
+            <h1 id="pageTitle">Good design starts with a little inspiration.</h1>
+
+            <p>
+                Discover harmonious color palettes and expressive typography.
+                Shuffle, explore, and find the aesthetic for your next project.
+            </p>
+        </section>
+
+        <nav class="preset-bar" aria-label="Curated aesthetics">
+            <span class="preset-label">Start with</span>
+
+            <button class="preset" data-preset="Minimal"
+                    aria-pressed="true" type="button">Minimal</button>
+
+            <button class="preset" data-preset="Playful"
+                    aria-pressed="false" type="button">Playful</button>
+
+            <button class="preset" data-preset="Bold"
+                    aria-pressed="false" type="button">Bold</button>
+        </nav>
+
+        <section class="toolbar" aria-label="Generator controls">
+            <button id="shuffleButton" class="btn btn-primary" type="button">
+                <span aria-hidden="true">⤨</span>
+                Shuffle <kbd aria-hidden="true">Space</kbd>
+            </button>
+
+            <button id="saveButton" class="btn" type="button"
+                    aria-pressed="false">
+                <span id="saveLabel">♡ Save</span>
+                <kbd aria-hidden="true">S</kbd>
+            </button>
+
+            <button id="copyCSSButton" class="btn" type="button">
+                Copy CSS <kbd aria-hidden="true">C</kbd>
+            </button>
+
+            <button id="exportJSONButton" class="btn" type="button">
+                ↓ Export JSON
+            </button>
+        </section>
+
+        <div class="workspace">
+            <div class="results">
+                <section class="card" aria-labelledby="paletteTitle">
+                    <div class="card-header">
+                        <div>
+                            <h2 id="paletteTitle">Color palette</h2>
+                            <p class="card-description">
+                                Select any color to copy its HEX value.
+                            </p>
+                        </div>
+                        <span class="section-number" aria-hidden="true">01</span>
+                    </div>
+
+                    <div id="paletteGrid" class="palette-grid"></div>
+
+                    <p class="contrast-note">
+                        WCAG AA normal text requires a contrast ratio of at
+                        least 4.5:1. Each color is tested against white and black.
+                    </p>
+                </section>
+
+                <section class="card" aria-labelledby="typographyTitle">
+                    <div class="card-header">
+                        <div>
+                            <h2 id="typographyTitle">Typography pairing</h2>
+                            <p class="card-description">
+                                Two complementary typefaces. One cohesive identity.
+                            </p>
+                        </div>
+                        <span class="section-number" aria-hidden="true">02</span>
+                    </div>
+
+                    <div class="font-details">
+                        <div class="font-detail">
+                            <small>Heading font</small>
+                            <div id="headingFont" class="font-name"></div>
+                        </div>
+
+                        <div class="font-detail">
+                            <small>Body font</small>
+                            <div id="bodyFont" class="font-name"></div>
+                        </div>
+                    </div>
+
+                    <div id="preview" class="preview">
+                        <div class="preview-label">Live typography preview</div>
+
+                        <h3 id="previewHeading">
+                            Make something beautiful.
+                        </h3>
+
+                        <p id="previewSubheading" class="preview-subheading">
+                            A little curiosity goes a long way.
+                        </p>
+
+                        <p id="previewParagraph" class="preview-paragraph">
+                            Great design is about finding balance between
+                            simplicity and expression. Explore new ideas,
+                            experiment with unexpected combinations, and
+                            create something that feels uniquely yours.
+                        </p>
+
+                        <span id="previewButton" class="sample-button">
+                            Explore possibilities →
+                        </span>
+
+                        <div id="previewStrip"
+                             class="preview-strip"
+                             aria-hidden="true"></div>
+                    </div>
+                </section>
+
+                <section class="card export-card" aria-labelledby="exportTitle">
+                    <div class="card-header">
+                        <div>
+                            <h2 id="exportTitle">Developer handoff</h2>
+                            <p class="card-description">
+                                Ready-to-use design tokens for your next website.
+                            </p>
+                        </div>
+                        <span class="section-number" aria-hidden="true">03</span>
+                    </div>
+
+                    <pre><code id="cssOutput"></code></pre>
+                </section>
+            </div>
+
+            <aside class="card favorites-card" aria-labelledby="favoritesTitle">
+                <div class="card-header">
+                    <div>
+                        <h2 id="favoritesTitle">Favorites</h2>
+                        <p class="card-description">
+                            Keep the combinations you love.
+                        </p>
+                    </div>
+
+                    <span id="favoriteCount" class="favorite-count"
+                          aria-label="0 saved combinations">0</span>
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <span class="empty-icon" aria-hidden="true">♡</span>
+                    <strong>A little inspiration goes a long way.</strong>
+                    <p>Save an aesthetic to build your collection.</p>
+                </div>
+
+                <ul id="favoritesList" class="favorites-list"></ul>
+            </aside>
+        </div>
+
+        <noscript>
+            <p>This application requires JavaScript to generate aesthetics.</p>
+        </noscript>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>
+                Made for the creatively curious. ©
+                <span id="currentYear"></span> Hue & Type.
+                <a href="https://fonts.google.com/knowledge/glossary/licensing"
+                   target="_blank" rel="noopener noreferrer">
+                    Font licensing
+                </a>
+            </span>
+
+            <span>
+                <kbd>Space</kbd> Shuffle ·
+                <kbd>S</kbd> Save ·
+                <kbd>C</kbd> Copy CSS
+            </span>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status"
+         aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+        "use strict";
+
+        // =========================================================
+        // 1. CURATED DESIGN DATA
+        // =========================================================
+
+        const FONT_CATALOG = {
+            "Inter": "sans-serif",
+            "Source Sans 3": "sans-serif",
+            "Poppins": "sans-serif",
+            "Nunito": "sans-serif",
+            "Space Grotesk": "sans-serif",
+            "DM Sans": "sans-serif",
+            "Playfair Display": "serif",
+            "Lora": "serif",
+            "Montserrat": "sans-serif",
+            "Merriweather": "serif",
+            "Oswald": "sans-serif",
+            "Roboto": "sans-serif",
+            "Outfit": "sans-serif",
+            "Manrope": "sans-serif",
+            "Cormorant Garamond": "serif",
+            "Libre Baskerville": "serif",
+            "Work Sans": "sans-serif",
+            "Rubik": "sans-serif"
+        };
+
+        const FONT_PAIRS = [
+            ["Inter", "Source Sans 3"],
+            ["Poppins", "Nunito"],
+            ["Space Grotesk", "DM Sans"],
+            ["Playfair Display", "Lora"],
+            ["Montserrat", "Merriweather"],
+            ["Oswald", "Roboto"],
+            ["Outfit", "Manrope"],
+            ["Cormorant Garamond", "DM Sans"],
+            ["Libre Baskerville", "Work Sans"],
+            ["Rubik", "Inter"],
+            ["Playfair Display", "Source Sans 3"],
+            ["Space Grotesk", "Manrope"]
+        ];
+
+        const PRESETS = {
+            Minimal: {
+                palette: [
+                    "#F5F5F4", "#D6D3D1", "#A8A29E",
+                    "#57534E", "#1C1917"
+                ],
+                fonts: {
+                    heading: "Inter",
+                    body: "Source Sans 3"
+                }
+            },
+            Playful: {
+                palette: [
+                    "#FBCFE8", "#C4B5FD", "#FDE68A",
+                    "#86EFAC", "#93C5FD"
+                ],
+                fonts: {
+                    heading: "Poppins",
+                    body: "Nunito"
+                }
+            },
+            Bold: {
+                palette: [
+                    "#18181B", "#F43F5E", "#F59E0B",
+                    "#F8FAFC", "#6366F1"
+                ],
+                fonts: {
+                    heading: "Space Grotesk",
+                    body: "DM Sans"
+                }
+            }
+        };
+
+        // Random selection uses curated color families rather than
+        // arbitrary RGB values, which frequently clash.
+        const PALETTES = [
+            ...Object.values(PRESETS).map(item => item.palette),
+            ["#F8F4E9", "#DDB892", "#B08968", "#7F5539", "#432818"],
+            ["#F0FDFA", "#99F6E4", "#2DD4BF", "#0F766E", "#134E4A"],
+            ["#FFF1F2", "#FECDD3", "#FB7185", "#BE123C", "#4C0519"],
+            ["#EDE9FE", "#C4B5FD", "#8B5CF6", "#6D28D9", "#2E1065"],
+            ["#F8FAFC", "#CBD5E1", "#64748B", "#334155"],
+            ["#FEF3C7", "#FCD34D", "#D97706", "#78350F"],
+            ["#F0FDF4", "#BBF7D0", "#4ADE80", "#15803D", "#14532D"],
+            ["#E0F2FE", "#7DD3FC", "#0EA5E9", "#0369A1", "#0C4A6E"],
+            ["#FFEDD5", "#FDBA74", "#EA580C", "#9A3412", "#431407"],
+            ["#FFF7ED", "#FECACA", "#F9A8D4", "#C4B5FD", "#BFDBFE", "#A7F3D0"],
+            ["#F4F1DE", "#E07A5F", "#3D405B", "#81B29A", "#F2CC8F"],
+            ["#264653", "#2A9D8F", "#E9C46A", "#F4A261", "#E76F51"],
+            ["#0F172A", "#1E293B", "#38BDF8", "#A78BFA", "#F8FAFC"],
+            ["#FAF3E0", "#E2B6A2", "#B97A95", "#7161A5", "#343A60"]
+        ];
+
+        const STORAGE_KEYS = {
+            favorites: "aesthetic.favorites",
+            settings: "aesthetic.settings"
+        };
+
+        // =========================================================
+        // 2. APPLICATION STATE AND DOM REFERENCES
+        // =========================================================
+
+        const clone = value => JSON.parse(JSON.stringify(value));
+
+        let current = clone(PRESETS.Minimal);
+        let favorites = loadFavorites();
+        let activePreset = "Minimal";
+        let toastTimer;
+
+        const $ = id => document.getElementById(id);
+
+        const elements = {
+            palette: $("paletteGrid"),
+            preview: $("preview"),
+            headingFont: $("headingFont"),
+            bodyFont: $("bodyFont"),
+            heading: $("previewHeading"),
+            subheading: $("previewSubheading"),
+            paragraph: $("previewParagraph"),
+            sampleButton: $("previewButton"),
+            previewStrip: $("previewStrip"),
+            favorites: $("favoritesList"),
+            count: $("favoriteCount"),
+            emptyState: $("emptyState"),
+            cssOutput: $("cssOutput"),
+            saveButton: $("saveButton"),
+            saveLabel: $("saveLabel"),
+            themeToggle: $("themeToggle"),
+            toast: $("toast")
+        };
+
+        // =========================================================
+        // 3. GENERATION AND VALIDATION
+        // =========================================================
+
+        function randomItem(items) {
+            return items[Math.floor(Math.random() * items.length)];
+        }
+
+        function getRandomPalette(previous = []) {
+            const available = PALETTES.filter(
+                palette => palette.join() !== previous.join()
+            );
+
+            return [...randomItem(available)];
+        }
+
+        function pickFontPair(previous = {}) {
+            const available = FONT_PAIRS.filter(
+                ([heading, body]) =>
+                    heading !== previous.heading ||
+                    body !== previous.body
+            );
+
+            const [heading, body] = randomItem(available);
+
+            return { heading, body };
+        }
+
+        function isValidCombination(item) {
+            return Boolean(
+                item &&
+                Array.isArray(item.palette) &&
+                item.palette.length >= 4 &&
+                item.palette.length <= 6 &&
+                item.palette.every(
+                    color => typeof color === "string" &&
+                             /^#[0-9a-f]{6}$/i.test(color)
+                ) &&
+                item.fonts &&
+                Object.hasOwn(FONT_CATALOG, item.fonts.heading) &&
+                Object.hasOwn(FONT_CATALOG, item.fonts.body)
+            );
+        }
+
+        function combinationKey(item) {
+            return JSON.stringify([
+                item.palette.map(color => color.toUpperCase()),
+                item.fonts.heading,
+                item.fonts.body
+            ]);
+        }
+
+        function shuffle() {
+            current = {
+                palette: getRandomPalette(current.palette),
+                fonts: pickFontPair(current.fonts)
+            };
+
+            activePreset = null;
+            render();
+            showToast("A fresh aesthetic, just for you.");
+        }
+
+        // =========================================================
+        // 4. WCAG 2.1 CONTRAST CALCULATION
+        // =========================================================
+
+        function relativeLuminance(hex) {
+            const channels = hex.slice(1).match(/.{2}/g).map(
+                value => parseInt(value, 16) / 255
+            );
+
+            // Convert nonlinear sRGB values to linear light values.
+            const [r, g, b] = channels.map(channel =>
+                channel <= 0.04045
+                    ? channel / 12.92
+                    : Math.pow((channel + 0.055) / 1.055, 2.4)
+            );
+
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        }
+
+        function checkContrast(colorA, colorB) {
+            const a = relativeLuminance(colorA);
+            const b = relativeLuminance(colorB);
+
+            const ratio =
+                (Math.max(a, b) + 0.05) /
+                (Math.min(a, b) + 0.05);
+
+            // Evaluate the unrounded ratio for WCAG compliance.
+            return {
+                ratio,
+                passes: ratio >= 4.5
+            };
+        }
+
+        function readableText(background) {
+            return checkContrast(background, "#000000").ratio >=
+                   checkContrast(background, "#FFFFFF").ratio
+                ? "#000000"
+                : "#FFFFFF";
+        }
+
+        // =========================================================
+        // 5. DYNAMIC FONT LOADING
+        // =========================================================
+
+        function fontStack(family) {
+            return `"${family}", ${FONT_CATALOG[family] || "sans-serif"}`;
+        }
+
+        function applyFonts(fonts) {
+            const families = [...new Set([fonts.heading, fonts.body])];
+
+            const signature = families.sort().join("|");
+            const existing = $("generatedFonts");
+
+            if (existing?.dataset.signature === signature) return;
+
+            const link = document.createElement("link");
+            link.id = "generatedFonts";
+            link.rel = "stylesheet";
+            link.dataset.signature = signature;
+
+            const query = families.map(family =>
+                `family=${encodeURIComponent(family).replace(/%20/g, "+")}:wght@400;600;700`
+            ).join("&");
+
+            link.href =
+                `https://fonts.googleapis.com/css2?${query}&display=swap`;
+
+            link.addEventListener("error", () => {
+                if (link.isConnected) {
+                    showToast("Web fonts unavailable. Using fallback fonts.");
+                }
+            });
+
+            existing?.remove();
+            document.head.appendChild(link);
+        }
+
+        // =========================================================
+        // 6. RENDERING
+        // =========================================================
+
+        function createElement(tag, className, text) {
+            const node = document.createElement(tag);
+
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+
+            return node;
+        }
+
+        function renderPalette(palette) {
+            const fragment = document.createDocumentFragment();
+
+            palette.forEach(color => {
+                const item = createElement("div", "swatch-item");
+                const swatch = createElement("button", "swatch");
+
+                swatch.type = "button";
+                swatch.style.backgroundColor = color;
+                swatch.style.color = readableText(color);
+                swatch.setAttribute("aria-label", `Copy color ${color}`);
+
+                swatch.append(
+                    createElement("span", "hex-value", color),
+                    createElement("span", "copy-label", "Click to copy")
+                );
+
+                swatch.addEventListener("click", () => {
+                    copyText(color, `${color} copied`);
+                });
+
+                const contrasts = createElement("div", "contrast-list");
+
+                [
+                    ["White", "#FFFFFF"],
+                    ["Black", "#000000"]
+                ].forEach(([name, reference]) => {
+                    const result = checkContrast(color, reference);
+                    const status = result.passes ? "Pass" : "Fail";
+                    const ratio = result.ratio.toFixed(2);
+
+                    const badge = createElement(
+                        "span",
+                        `contrast-badge ${result.passes ? "pass" : "fail"}`,
+                        `${name} ${ratio}:1 ${status}`
+                    );
+
+                    badge.setAttribute(
+                        "aria-label",
+                        `${color} against ${name}: contrast ratio ${ratio} to 1. WCAG AA ${status}.`
+                    );
+
+                    contrasts.appendChild(badge);
+                });
+
+                item.append(swatch, contrasts);
+                fragment.appendChild(item);
+            });
+
+            elements.palette.replaceChildren(fragment);
+        }
+
+        function renderPreview(combination) {
+            const { palette, fonts } = combination;
+
+            applyFonts(fonts);
+
+            elements.headingFont.textContent = fonts.heading;
+            elements.headingFont.style.fontFamily = fontStack(fonts.heading);
+
+            elements.bodyFont.textContent = fonts.body;
+            elements.bodyFont.style.fontFamily = fontStack(fonts.body);
+
+            elements.heading.style.fontFamily = fontStack(fonts.heading);
+
+            [elements.subheading, elements.paragraph, elements.sampleButton]
+                .forEach(element => {
+                    element.style.fontFamily = fontStack(fonts.body);
+                });
+
+            // Use an actual palette color for the sample button.
+            // Only the button's foreground is chosen for readability.
+            const accent = palette[Math.floor(palette.length / 2)];
+
+            elements.sampleButton.style.backgroundColor = accent;
+            elements.sampleButton.style.color = readableText(accent);
+
+            elements.previewStrip.replaceChildren(
+                ...palette.map(color => {
+                    const span = document.createElement("span");
+                    span.style.backgroundColor = color;
+                    return span;
+                })
+            );
+        }
+
+        function updateSaveButton() {
+            const saved = favorites.some(
+                item => combinationKey(item) === combinationKey(current)
+            );
+
+            elements.saveButton.setAttribute("aria-pressed", String(saved));
+            elements.saveLabel.textContent = saved ? "♥ Saved" : "♡ Save";
+        }
+
+        function render() {
+            renderPalette(current.palette);
+            renderPreview(current);
+            updateSaveButton();
+
+            elements.cssOutput.textContent = exportCSSVars(current);
+
+            document.querySelectorAll(".preset").forEach(button => {
+                button.setAttribute(
+                    "aria-pressed",
+                    String(button.dataset.preset === activePreset)
+                );
+            });
+
+            // Web Animations avoids forcing synchronous layout reflows.
+            if (
+                !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+                typeof elements.palette.animate === "function"
+            ) {
+                [elements.palette, elements.preview].forEach(element => {
+                    element.getAnimations?.().forEach(animation => animation.cancel());
+
+                    element.animate(
+                        [
+                            { opacity: 0.35, transform: "translateY(5px)" },
+                            { opacity: 1, transform: "translateY(0)" }
+                        ],
+                        { duration: 220, easing: "ease-out" }
+                    );
+                });
+            }
+        }
+
+        // =========================================================
+        // 7. LOCAL STORAGE AND FAVORITES
+        // =========================================================
+
+        function readStorage(key, fallback) {
+            try {
+                const value = localStorage.getItem(key);
+                return value === null ? fallback : JSON.parse(value);
+            } catch {
+                return fallback;
+            }
+        }
+
+        function writeStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        function loadFavorites() {
+            const stored = readStorage(STORAGE_KEYS.favorites, []);
+
+            if (!Array.isArray(stored)) return [];
+
+            const unique = new Map();
+
+            stored.filter(isValidCombination).forEach(item => {
+                unique.set(combinationKey(item), {
+                    palette: [...item.palette],
+                    fonts: { ...item.fonts }
+                });
+            });
+
+            return [...unique.values()].slice(0, 100);
+        }
+
+        function saveFavorite() {
+            const key = combinationKey(current);
+
+            if (favorites.some(item => combinationKey(item) === key)) {
+                showToast("This aesthetic is already saved.");
+                return;
+            }
+
+            if (favorites.length >= 100) {
+                showToast("Favorites are full. Delete one to save another.");
+                return;
+            }
+
+            favorites.unshift(clone(current));
+
+            const persisted = writeStorage(
+                STORAGE_KEYS.favorites, favorites
+            );
+
+            renderFavorites();
+            updateSaveButton();
+
+            showToast(persisted
+                ? "Added to your favorites."
+                : "Saved for this session. Local storage is unavailable."
+            );
+        }
+
+        function deleteFavorite(key) {
+            favorites = favorites.filter(
+                item => combinationKey(item) !== key
+            );
+
+            const persisted = writeStorage(
+                STORAGE_KEYS.favorites, favorites
+            );
+
+            renderFavorites();
+            updateSaveButton();
+
+            // Restore a predictable focus target after deleting a node.
+            const next = elements.favorites.querySelector(".favorite-apply");
+            (next || elements.saveButton).focus();
+
+            showToast(persisted
+                ? "Favorite removed."
+                : "Removed for this session only."
+            );
+        }
+
+        function renderFavorites() {
+            const fragment = document.createDocumentFragment();
+
+            elements.count.textContent = favorites.length;
+            elements.count.setAttribute(
+                "aria-label",
+                `${favorites.length} saved combinations`
+            );
+
+            elements.emptyState.hidden = favorites.length > 0;
+
+            favorites.forEach(item => {
+                const key = combinationKey(item);
+                const label = `${item.fonts.heading} + ${item.fonts.body}`;
+
+                const li = createElement("li", "favorite-item");
+                const apply = createElement("button", "favorite-apply");
+
+                apply.type = "button";
+                apply.setAttribute("aria-label", `Apply ${label}`);
+
+                const strip = createElement("span", "favorite-strip");
+                strip.setAttribute("aria-hidden", "true");
+
+                item.palette.forEach(color => {
+                    const span = document.createElement("span");
+                    span.style.backgroundColor = color;
+                    strip.appendChild(span);
+                });
+
+                apply.append(
+                    strip,
+                    createElement("span", "favorite-fonts", label)
+                );
+
+                apply.addEventListener("click", () => {
+                    current = clone(item);
+
+                    activePreset = Object.keys(PRESETS).find(name =>
+                        combinationKey(PRESETS[name]) === key
+                    ) || null;
+
+                    render();
+                    showToast("Favorite applied.");
+                });
+
+                const actions = createElement("div", "favorite-actions");
+                const remove = createElement(
+                    "button", "delete-button", "Delete"
+                );
+
+                remove.type = "button";
+                remove.setAttribute("aria-label", `Delete favorite ${label}`);
+
+                remove.addEventListener("click", () => deleteFavorite(key));
+
+                actions.append(
+                    createElement("span", "favorite-hint", "Click to apply"),
+                    remove
+                );
+
+                li.append(apply, actions);
+                fragment.appendChild(li);
+            });
+
+            elements.favorites.replaceChildren(fragment);
+        }
+
+        // =========================================================
+        // 8. CLIPBOARD AND EXPORT UTILITIES
+        // =========================================================
+
+        function exportCSSVars(combination = current) {
+            const colors = combination.palette.map(
+                (color, index) => `  --color-${index + 1}: ${color};`
+            );
+
+            return [
+                ":root {",
+                ...colors,
+                `  --font-heading: ${fontStack(combination.fonts.heading)};`,
+                `  --font-body: ${fontStack(combination.fonts.body)};`,
+                "}"
+            ].join("\n");
+        }
+
+        function exportJSON(combination = current) {
+            const data = {
+                palette: [...combination.palette],
+                fonts: { ...combination.fonts }
+            };
+
+            const blob = new Blob(
+                [JSON.stringify(data, null, 2)],
+                { type: "application/json" }
+            );
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "hue-and-type-aesthetic.json";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            // Give the browser time to begin consuming the object URL.
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            showToast("Your aesthetic has been exported.");
+        }
+
+        async function copyText(text, message = "Copied to clipboard.") {
+            try {
+                if (!navigator.clipboard?.writeText) {
+                    throw new Error("Clipboard API unavailable");
+                }
+
+                await navigator.clipboard.writeText(text);
+                showToast(message);
+            } catch {
+                // Fallback for file:// pages, insecure contexts,
+                // and browsers that restrict the Clipboard API.
+                const previousFocus = document.activeElement;
+                const textarea = document.createElement("textarea");
+
+                textarea.value = text;
+                textarea.readOnly = true;
+                textarea.style.position = "fixed";
+                textarea.style.left = "-9999px";
+
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+
+                let copied = false;
+
+                try {
+                    copied = document.execCommand("copy");
+                } catch {
+                    copied = false;
+                }
+
+                textarea.remove();
+                previousFocus?.focus();
+
+                if (copied) {
+                    showToast(message);
+                } else {
+                    // Last-resort manual copying when browser policy
+                    // prevents both automatic clipboard methods.
+                    window.prompt("Copy the following text:", text);
+                    showToast("Manual copy mode.");
+                }
+            }
+        }
+
+        // =========================================================
+        // 9. THEME AND NOTIFICATIONS
+        // =========================================================
+
+        function setTheme(dark, persist = true) {
+            document.documentElement.classList.toggle("theme-dark", dark);
+
+            elements.themeToggle.textContent = dark ? "☀ Light" : "☾ Dark";
+            elements.themeToggle.setAttribute("aria-pressed", String(dark));
+
+            document.querySelector('meta[name="theme-color"]')
+                .setAttribute("content", dark ? "#1e1e1e" : "#f9fafb");
+
+            if (persist && !writeStorage(
+                STORAGE_KEYS.settings,
+                { theme: dark ? "dark" : "light" }
+            )) {
+                showToast("Theme changed. Preference could not be saved.");
+            }
+        }
+
+        function showToast(message) {
+            clearTimeout(toastTimer);
+
+            elements.toast.textContent = message;
+            elements.toast.classList.add("visible");
+
+            toastTimer = setTimeout(() => {
+                elements.toast.classList.remove("visible");
+            }, 2600);
+        }
+
+        // =========================================================
+        // 10. EVENT HANDLERS AND KEYBOARD SHORTCUTS
+        // =========================================================
+
+        $("shuffleButton").addEventListener("click", shuffle);
+        $("saveButton").addEventListener("click", saveFavorite);
+
+        $("copyCSSButton").addEventListener("click", () => {
+            copyText(exportCSSVars(), "CSS variables copied.");
+        });
+
+        $("exportJSONButton").addEventListener("click", () => {
+            exportJSON();
+        });
+
+        elements.themeToggle.addEventListener("click", () => {
+            setTheme(
+                !document.documentElement.classList.contains("theme-dark")
+            );
+        });
+
+        document.querySelectorAll(".preset").forEach(button => {
+            button.addEventListener("click", () => {
+                activePreset = button.dataset.preset;
+                current = clone(PRESETS[activePreset]);
+
+                render();
+                showToast(`${activePreset} aesthetic applied.`);
+            });
+        });
+
+        document.addEventListener("keydown", event => {
+            if (
+                event.repeat ||
+                event.ctrlKey ||
+                event.metaKey ||
+                event.altKey ||
+                event.shiftKey ||
+                event.defaultPrevented
+            ) return;
+
+            const target = event.target;
+
+            // Preserve normal typing, text selection and native
+            // keyboard activation of interactive HTML elements.
+            if (
+                target instanceof Element &&
+                (
+                    target.closest("input, textarea, select, [contenteditable]") ||
+                    target.isContentEditable
+                )
+            ) return;
+
+            if (window.getSelection()?.toString()) return;
+
+            if (
+                event.code === "Space" &&
+                !target.closest?.("button, a, summary, [role='button']")
+            ) {
+                event.preventDefault();
+                shuffle();
+            } else if (event.key.toLowerCase() === "s") {
+                event.preventDefault();
+                saveFavorite();
+            } else if (event.key.toLowerCase() === "c") {
+                event.preventDefault();
+                copyText(exportCSSVars(), "CSS variables copied.");
+            }
+        });
+
+        // =========================================================
+        // 11. INITIALIZATION
+        // =========================================================
+
+        const settings = readStorage(STORAGE_KEYS.settings, {});
+
+        setTheme(settings?.theme === "dark", false);
+
+        $("currentYear").textContent = new Date().getFullYear();
+
+        renderFavorites();
+        render();
+    </script>
+</body>
+</html>
