@@ -706,6 +706,90 @@
                 scroll-behavior: auto !important;
             }
         }
+
+        /* Palette editor and practical preview */
+        .shortcut-bar { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:0 0 24px; padding:12px 16px; border:1px solid var(--border); border-radius:10px; color:var(--muted); background:var(--surface); font-size:14px; }
+        .shortcut-bar label { margin-left:auto; }
+        .toolbar kbd { display:none; }
+        .palette-editor { margin-top:24px; padding-top:20px; border-top:1px solid var(--border); }
+        .palette-editor h3 { font-size:16px; }
+        .editor-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:16px; margin:16px 0; }
+        .editor-grid label { display:block; font-weight:600; font-size:14px; }
+        .editor-grid input[type=range] { width:100%; accent-color:var(--accent); }
+        .color-fields { display:flex; gap:8px; align-items:center; }
+        #baseColor { width:48px; height:42px; padding:3px; flex:none; border:1px solid var(--border); border-radius:8px; background:var(--surface); cursor:pointer; }
+        #baseHex { width:100%; min-width:0; padding:9px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font:inherit; }
+        input:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+        .practice { border:1px solid var(--border); border-radius:12px; overflow:hidden; overflow-wrap:anywhere; background:var(--demo-bg); color:var(--demo-ink); font-family:var(--demo-body); }
+        .practice h3,.practice h4,.demo-brand { font-family:var(--demo-heading); }
+        .demo-nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:15px 22px; background:var(--demo-nav); color:var(--demo-nav-ink); }
+        .demo-brand { font-weight:700; font-size:19px; }
+        .demo-nav span:last-child { font-size:13px; }
+        .demo-main { padding:clamp(16px,4vw,36px); }
+        .demo-hero { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:24px; align-items:center; }
+        .demo-hero h3 { font-size:clamp(27px,4vw,46px); margin:12px 0; line-height:1.1; }
+        .demo-pill,.demo-action { display:inline-block; border-radius:7px; padding:8px 12px; font-weight:600; background:var(--demo-accent); color:var(--demo-accent-ink); }
+        .demo-pill { font-size:12px; }
+        .demo-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+        .demo-secondary { background:var(--demo-support); color:var(--demo-support-ink); }
+        .demo-art { min-height:190px; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .demo-art span { min-height:76px; border-radius:50% 50% 12px 12px; }
+        .demo-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:24px; }
+        .demo-card { padding:16px; border-radius:10px; background:var(--demo-surface); color:var(--demo-surface-ink); border:1px solid currentColor; }
+        .demo-card h4 { margin:0 0 6px; font-size:17px; }
+        .demo-card p { font-size:14px; }
+        .demo-legend { display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:14px; font-size:12px; color:var(--muted); }
+        .demo-legend span { display:inline-flex; align-items:center; gap:5px; }
+        .demo-legend i { width:14px; height:14px; border:1px solid var(--border); border-radius:3px; }
+        @media (max-width:767px) { .shortcut-bar > :not(label) { display:none; } .shortcut-bar { padding:0; border:0; background:transparent; } .shortcut-bar label { margin-left:0; } }
+        @media (max-width:600px) { .demo-hero,.demo-cards { grid-template-columns:minmax(0,1fr); } .demo-art { min-height:120px; } }
+
+        /* Independent desktop columns; mobile follows the document order. */
+        .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+        .left-panel, .right-panel { display:grid; gap:24px; min-width:0; align-content:start; }
+        .palette-editor { margin:0; padding:25px; border:1px solid var(--border); }
+        .palette-editor h3 { font-size:19px; }
+        .editor-grid { grid-template-columns:minmax(0,1fr); }
+        .editor-grid label output { float:right; font-variant-numeric:tabular-nums; }
+        .editor-grid input[type=range] { display:block; min-height:32px; cursor:pointer; }
+        .workspace .palette-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr)); }
+        .workspace .preview h3 { font-size:clamp(30px,3.5vw,48px); }
+        .workspace .demo-hero { grid-template-columns:minmax(0,1fr); }
+        .workspace .demo-art { grid-template-columns:repeat(3,minmax(0,1fr)); min-height:0; }
+        @media(max-width:960px) {
+            .workspace { grid-template-columns:minmax(0,1fr); }
+            .left-panel,.right-panel { display:contents; }
+            [aria-labelledby="paletteTitle"] { order:1; }
+            [aria-labelledby="editorTitle"] { order:2; }
+            [aria-labelledby="typographyTitle"] { order:3; }
+            [aria-labelledby="practiceTitle"] { order:4; }
+            [aria-labelledby="exportTitle"] { order:5; }
+            [aria-labelledby="favoritesTitle"] { order:6; }
+        }
+        @media(max-width:600px) {
+            .palette-editor { padding:17px; }
+            .workspace .palette-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        }
+
+        .advanced { border-top:1px solid var(--border); padding-top:14px; margin-top:16px; }
+        .advanced summary { cursor:pointer; font-weight:700; margin-bottom:12px; }
+        .advanced select,.advanced input:not([type=range]):not([type=checkbox]):not([type=color]),.advanced textarea,.studio-select { width:100%; min-width:0; font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px; }
+        .advanced label { display:block; font-size:14px; font-weight:600; }
+        .advanced input[type=range] { width:100%; accent-color:var(--accent); }
+        .advanced-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0; }
+        .swatch-edit { display:flex; align-items:center; gap:4px; margin-top:6px; flex-wrap:wrap; }
+        .swatch-edit input { width:30px; height:30px; padding:2px; border:1px solid var(--border); background:var(--surface); border-radius:5px; }
+        .swatch-edit button { flex:1; font-size:12px; padding:4px; border:1px solid var(--border); border-radius:5px; background:var(--surface); color:var(--text); }
+        .swatch-edit button[aria-pressed=true] { border-color:var(--accent); color:var(--accent); font-weight:700; }
+        .studio-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+        .studio-actions button:disabled { opacity:.45; cursor:default; }
+        select:focus-visible,textarea:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+        .practice[data-template=dashboard] .demo-art span { border-radius:5px 5px 0 0; align-self:end; }
+        .practice[data-template=editorial] .demo-hero { text-align:center; }
+        .practice[data-template=shop] .demo-art span { border-radius:12px; min-height:110px; }
+        .practice[data-template=portfolio] .demo-art span { border-radius:50%; }
+        .role-report { margin-top:12px; font-size:13px; }
+        @media(max-width:400px){ .advanced-grid { grid-template-columns:1fr; } }
     </style>
 </head>
 
@@ -744,6 +828,14 @@
             </p>
         </section>
 
+        <div class="shortcut-bar" aria-label="Keyboard shortcuts">
+            <strong>Keyboard shortcuts</strong>
+            <span><kbd>Space</kbd> Shuffle</span>
+            <span><kbd>S</kbd> Save</span>
+            <span><kbd>C</kbd> Copy CSS</span>
+            <label><input type="checkbox" id="shortcutsEnabled" checked> Enable shortcuts</label>
+        </div>
+
         <nav class="preset-bar" aria-label="Curated aesthetics">
             <span class="preset-label">Start with</span>
 
@@ -779,7 +871,7 @@
         </section>
 
         <div class="workspace">
-            <div class="results">
+            <div class="left-panel">
                 <section class="card" aria-labelledby="paletteTitle">
                     <div class="card-header">
                         <div>
@@ -797,8 +889,82 @@
                         WCAG AA normal text requires a contrast ratio of at
                         least 4.5:1. Each color is tested against white and black.
                     </p>
+
+                </section>
+                <section class="card palette-editor" aria-labelledby="editorTitle">
+                        <h3 id="editorTitle">Customize palette</h3>
+                        <p class="card-description">Change the first color, then fine-tune the saturation and lightness of the entire palette. Both previews update as you adjust.</p>
+                        <div class="editor-grid">
+                            <div>
+                                <label for="baseColor">Base color</label>
+                                <div class="color-fields">
+                                    <input type="color" id="baseColor" value="#f5f5f4">
+                                    <input type="text" id="baseHex" aria-label="Base color HEX" maxlength="7" spellcheck="false" value="#F5F5F4">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="saturation">Saturation <output id="satValue">0</output></label>
+                                <input type="range" id="saturation" min="-100" max="100" value="0">
+                            </div>
+                            <div>
+                                <label for="lightness">Lightness <output id="lightValue">0</output></label>
+                                <input type="range" id="lightness" min="-100" max="100" value="0">
+                            </div>
+                        </div>
+                        <button type="button" class="btn" id="resetPalette">Reset palette</button>
+                        <details class="advanced" open><summary>Color generation</summary>
+                        <div class="advanced-grid"><label>Harmony<select id="harmony"><option value="curated">Curated palettes</option><option value="random">Random harmony</option><option>Monochromatic</option><option>Analogous</option><option>Complementary</option><option>Split-complementary</option><option>Triadic</option><option>Tetradic</option><option>Pastel</option><option>Earthy</option><option>Vibrant</option><option>Neutral</option></select></label><label>Palette size<select id="paletteSize"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label></div>
+                        <div class="studio-actions"><button class="btn" id="colorsOnly">Shuffle colors</button><button class="btn" id="undoStudio">Undo</button><button class="btn" id="redoStudio">Redo</button></div>
+                        <p class="card-description">Edit or lock individual swatches above. Locks survive shuffles and global adjustments.</p></details>
+                        <details class="advanced"><summary>Typography customization</summary><div class="advanced-grid">
+                        <label>Heading font<select id="headingSelect"></select></label><label>Body font<select id="bodySelect"></select></label>
+                        <label>Heading size <output id="headingSizeOut"></output><input id="headingSize" type="range" min="24" max="72" value="44"></label>
+                        <label>Body size <output id="bodySizeOut"></output><input id="bodySize" type="range" min="12" max="24" value="17"></label>
+                        <label>Heading weight<select id="headingWeight"><option>400</option><option>600</option><option selected>700</option></select></label>
+                        <label>Line height<input id="lineHeight" type="range" min="1.2" max="2" step="0.1" value="1.7"></label>
+                        <label>Letter spacing<input id="letterSpacing" type="range" min="-2" max="4" step="0.25" value="0"></label>
+                        <label>Alignment<select id="textAlign"><option>left</option><option>center</option><option>right</option></select></label></div>
+                        <label>Headline<input id="customHeadline" maxlength="120" value="Make something beautiful."></label><label>Paragraph<textarea id="customParagraph" rows="3" maxlength="500">Great design is about finding balance between simplicity and expression. Explore new ideas and create something that feels uniquely yours.</textarea></label>
+                        <div class="studio-actions"><button class="btn" id="fontsOnly">Shuffle fonts</button></div></details>
+                        <details class="advanced"><summary>Preview color roles</summary><div id="roleControls" class="advanced-grid"></div><button class="btn" id="autoRoles">Auto assign colors</button></details>
                 </section>
 
+                <section class="card export-card" aria-labelledby="exportTitle">
+                    <div class="card-header">
+                        <div>
+                            <h2 id="exportTitle">Developer handoff</h2>
+                            <p class="card-description">
+                                Ready-to-use design tokens for your next website.
+                            </p>
+                        </div>
+                        <span class="section-number" aria-hidden="true">04</span>
+                    </div>
+
+                    <pre><code id="cssOutput"></code></pre>
+                </section>
+            <aside class="card favorites-card" aria-labelledby="favoritesTitle">
+                <div class="card-header">
+                    <div>
+                        <h2 id="favoritesTitle">Favorites</h2>
+                        <p class="card-description">
+                            Keep the combinations you love.
+                        </p>
+                    </div>
+
+                    <span id="favoriteCount" class="favorite-count"
+                          aria-label="0 saved combinations">0</span>
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <span class="empty-icon" aria-hidden="true">♡</span>
+                    <strong>A little inspiration goes a long way.</strong>
+                    <p>Save an aesthetic to build your collection.</p>
+                </div>
+
+                <ul id="favoritesList" class="favorites-list"></ul>
+            </aside>
+            </div>
+            <div class="right-panel">
                 <section class="card" aria-labelledby="typographyTitle">
                     <div class="card-header">
                         <div>
@@ -850,42 +1016,27 @@
                     </div>
                 </section>
 
-                <section class="card export-card" aria-labelledby="exportTitle">
+                <section class="card" aria-labelledby="practiceTitle">
                     <div class="card-header">
-                        <div>
-                            <h2 id="exportTitle">Developer handoff</h2>
-                            <p class="card-description">
-                                Ready-to-use design tokens for your next website.
-                            </p>
-                        </div>
+                        <div><h2 id="practiceTitle">Color in practice</h2><p class="card-description">See your palette and fonts working together in a sample landing page.</p></div>
                         <span class="section-number" aria-hidden="true">03</span>
                     </div>
-
-                    <pre><code id="cssOutput"></code></pre>
-                </section>
-            </div>
-
-            <aside class="card favorites-card" aria-labelledby="favoritesTitle">
-                <div class="card-header">
-                    <div>
-                        <h2 id="favoritesTitle">Favorites</h2>
-                        <p class="card-description">
-                            Keep the combinations you love.
-                        </p>
+                    <label for="previewTemplate">Preview template</label><select class="studio-select" id="previewTemplate"><option value="landing">Landing page</option><option value="dashboard">Dashboard</option><option value="shop">E-commerce</option><option value="editorial">Editorial</option><option value="portfolio">Portfolio</option></select>
+                    <div class="practice" id="practicePreview" style="margin-top:12px">
+                        <div class="demo-nav"><span class="demo-brand">studio.</span><span>Work &nbsp; About &nbsp; Contact</span></div>
+                        <div class="demo-main">
+                            <div class="demo-hero">
+                                <div><span class="demo-pill">Made with intention</span><h3>Ideas worth sharing.</h3><p>Thoughtful design for everyday experiences. Discover a new way to bring your ideas to life.</p><div class="demo-actions"><span class="demo-action">Get started →</span><span class="demo-action demo-secondary">Learn more</span></div></div>
+                                <div class="demo-art" id="demoArt" aria-hidden="true"></div>
+                            </div>
+                            <div class="demo-cards"><div class="demo-card"><h4>01 / Explore</h4><p>Find inspiration in the details.</p></div><div class="demo-card"><h4>02 / Create</h4><p>Turn simple ideas into something memorable.</p></div></div>
+                        </div>
                     </div>
+                    <div id="roleReport" class="role-report"></div><div class="demo-legend" id="demoLegend" aria-label="Preview color roles"></div>
+                    <p class="contrast-note">Preview text uses black or white for readability. The sample navigation and buttons are illustrative only.</p>
+                </section>
 
-                    <span id="favoriteCount" class="favorite-count"
-                          aria-label="0 saved combinations">0</span>
-                </div>
-
-                <div id="emptyState" class="empty-state">
-                    <span class="empty-icon" aria-hidden="true">♡</span>
-                    <strong>A little inspiration goes a long way.</strong>
-                    <p>Save an aesthetic to build your collection.</p>
-                </div>
-
-                <ul id="favoritesList" class="favorites-list"></ul>
-            </aside>
+            </div>
         </div>
 
         <noscript>
@@ -902,12 +1053,6 @@
                    target="_blank" rel="noopener noreferrer">
                     Font licensing
                 </a>
-            </span>
-
-            <span>
-                <kbd>Space</kbd> Shuffle ·
-                <kbd>S</kbd> Save ·
-                <kbd>C</kbd> Copy CSS
             </span>
         </div>
     </footer>
@@ -1025,7 +1170,15 @@
         let current = clone(PRESETS.Minimal);
         let favorites = loadFavorites();
         let activePreset = "Minimal";
+        let originalPalette = [...current.palette];
+        let originalPreset = activePreset;
+        let basePaletteColor = originalPalette[0];
+        let shortcutsEnabled = readStorage(STORAGE_KEYS.settings, {})?.shortcuts !== false;
         let toastTimer;
+        const locked = new Set();
+        let roleChoices = {};
+        const history = [], future = [];
+        let restoring = false;
 
         const $ = id => document.getElementById(id);
 
@@ -1081,8 +1234,8 @@
             return Boolean(
                 item &&
                 Array.isArray(item.palette) &&
-                item.palette.length >= 4 &&
-                item.palette.length <= 6 &&
+                item.palette.length >= 3 &&
+                item.palette.length <= 8 &&
                 item.palette.every(
                     color => typeof color === "string" &&
                              /^#[0-9a-f]{6}$/i.test(color)
@@ -1103,11 +1256,12 @@
 
         function shuffle() {
             current = {
-                palette: getRandomPalette(current.palette),
+                palette: generateStudioPalette(),
                 fonts: pickFontPair(current.fonts)
             };
 
             activePreset = null;
+            resetEditorBaseline();
             render();
             showToast("A fresh aesthetic, just for you.");
         }
@@ -1207,7 +1361,7 @@
         function renderPalette(palette) {
             const fragment = document.createDocumentFragment();
 
-            palette.forEach(color => {
+            palette.forEach((color,index) => {
                 const item = createElement("div", "swatch-item");
                 const swatch = createElement("button", "swatch");
 
@@ -1249,7 +1403,12 @@
                     contrasts.appendChild(badge);
                 });
 
-                item.append(swatch, contrasts);
+                const edit = createElement('div','swatch-edit');
+                const picker = document.createElement('input'); picker.type='color'; picker.value=color; picker.setAttribute('aria-label',`Edit color ${index+1}`);
+                picker.addEventListener('change',()=>{ current.palette[index]=picker.value.toUpperCase(); activePreset=null; resetEditorBaseline(); render(false); });
+                const lock=createElement('button','',locked.has(index)?'Unlock':'Lock'); lock.type='button'; lock.setAttribute('aria-pressed',String(locked.has(index))); lock.setAttribute('aria-label',`${locked.has(index)?'Unlock':'Lock'} color ${index+1}`);
+                lock.addEventListener('click',()=>{if(locked.has(index)) locked.delete(index); else locked.add(index); render(false); elements.palette.querySelectorAll('.swatch-edit button')[index]?.focus();});
+                edit.append(picker,lock); item.append(swatch, edit, contrasts);
                 fragment.appendChild(item);
             });
 
@@ -1290,6 +1449,95 @@
             );
         }
 
+
+        // Convert to HSL so adjustments preserve hue offsets rather than
+        // independently randomizing the palette. Always derive from the baseline.
+        const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+        function hexToHsl(hex) {
+            const [r,g,b] = hex.slice(1).match(/../g).map(x => parseInt(x,16)/255);
+            const max = Math.max(r,g,b), min = Math.min(r,g,b), d = max-min;
+            const l = (max+min)/2;
+            let h = 0, s = 0;
+            if (d) {
+                s = d/(1-Math.abs(2*l-1));
+                h = max===r ? ((g-b)/d)%6 : max===g ? (b-r)/d+2 : (r-g)/d+4;
+                h = (h*60+360)%360;
+            }
+            return [h,s,l];
+        }
+        function hslToHex(h,s,l) {
+            h = ((h%360)+360)%360;
+            const a = s*Math.min(l,1-l);
+            const f = n => { const k=(n+h/30)%12; return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0'); };
+            return ('#'+f(0)+f(8)+f(4)).toUpperCase();
+        }
+        function adjustChannel(value, amount) {
+            return amount < 0 ? value*(1+amount) : value+(1-value)*amount;
+        }
+        function shiftChannel(value, from, to) {
+            if (to === from) return value;
+            if (to < from) return from === 0 ? value : value * to / from;
+            return from === 1 ? value : 1 - (1-value)*(1-to)/(1-from);
+        }
+        function customizePalette(palette, base, saturation, lightness) {
+            const [oh,os,ol] = hexToHsl(palette[0]);
+            const [bh,bs,bl] = hexToHsl(base);
+            return palette.map((color,i) => {
+                if (base.toUpperCase() === palette[0].toUpperCase() && !saturation && !lightness) return color;
+                if (i===0 && !saturation && !lightness) return base.toUpperCase();
+                const [h,s,l] = hexToHsl(color);
+                const hue = i===0 ? bh : (s===0 ? bh : h+bh-oh);
+                return hslToHex(hue, adjustChannel(shiftChannel(s,os,bs),saturation/100), adjustChannel(shiftChannel(l,ol,bl),lightness/100));
+            });
+        }
+        function resetEditorBaseline() {
+            originalPalette = [...current.palette];
+            originalPreset = activePreset;
+            basePaletteColor = originalPalette[0];
+            $('baseColor').value = basePaletteColor;
+            $('baseHex').value = basePaletteColor.toUpperCase();
+            $('baseHex').removeAttribute('aria-invalid');
+            $('saturation').value = $('lightness').value = 0;
+            $('satValue').textContent = $('lightValue').textContent = '0';
+        }
+        function applyCustomization() {
+            const sat = Number($('saturation').value), light = Number($('lightness').value);
+            $('satValue').textContent = sat > 0 ? '+'+sat : sat;
+            $('lightValue').textContent = light > 0 ? '+'+light : light;
+            current.palette = customizePalette(originalPalette,basePaletteColor,sat,light).map((c,i)=>locked.has(i)?originalPalette[i]:c);
+            activePreset = current.palette.join() === originalPalette.join() ? originalPreset : null;
+            render(false);
+        }
+        function setBaseColor(value) {
+            basePaletteColor = value.toUpperCase();
+            $('baseColor').value = value;
+            $('baseHex').value = basePaletteColor;
+            $('baseHex').removeAttribute('aria-invalid');
+            applyCustomization();
+        }
+        function renderPractice({palette,fonts}) {
+            const demo = $('practicePreview');
+            // Choose contrasting text without altering any palette swatch.
+            const ordered = [...palette].sort((a,b)=>relativeLuminance(a)-relativeLuminance(b));
+            const bg = ordered.at(-1), nav = ordered[0];
+            const remaining = [...ordered]; remaining.pop(); remaining.shift();
+            const accent = remaining[Math.floor(remaining.length/2)];
+            const support = remaining[0];
+            const surface = remaining.at(-1);
+            const roles = {bg,nav,accent,support,surface};
+            Object.keys(roles).forEach(role=>{if(palette[roleChoices[role]]) roles[role]=palette[roleChoices[role]];});
+            Object.entries(roles).forEach(([role,color])=>{
+                demo.style.setProperty('--demo-'+role,color);
+                demo.style.setProperty('--demo-'+role+'-ink',readableText(color));
+            });
+            demo.style.setProperty('--demo-ink',readableText(roles.bg));
+            demo.style.setProperty('--demo-heading',fontStack(fonts.heading));
+            demo.style.setProperty('--demo-body',fontStack(fonts.body));
+            $('demoArt').replaceChildren(...palette.map(color=>{ const el=createElement('span'); el.style.backgroundColor=color; el.style.border='1px solid '+readableText(bg); return el; }));
+            const labels = {bg:'Background',nav:'Navigation',accent:'Primary action',support:'Secondary action',surface:'Card'};
+            $('demoLegend').replaceChildren(...Object.entries(roles).map(([role,color])=>{const el=createElement('span'); const chip=createElement('i'); chip.style.backgroundColor=color; chip.setAttribute('aria-hidden','true'); el.append(chip,document.createTextNode(labels[role]+' '+color)); return el;}));
+        }
+
         function updateSaveButton() {
             const saved = favorites.some(
                 item => combinationKey(item) === combinationKey(current)
@@ -1299,9 +1547,12 @@
             elements.saveLabel.textContent = saved ? "♥ Saved" : "♡ Save";
         }
 
-        function render() {
+        function render(animate = true) {
+            syncStudio();
             renderPalette(current.palette);
             renderPreview(current);
+            renderPractice(current);
+            renderStudioDetails();
             updateSaveButton();
 
             elements.cssOutput.textContent = exportCSSVars(current);
@@ -1315,7 +1566,7 @@
 
             // Web Animations avoids forcing synchronous layout reflows.
             if (
-                !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+                animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
                 typeof elements.palette.animate === "function"
             ) {
                 [elements.palette, elements.preview].forEach(element => {
@@ -1457,12 +1708,13 @@
                 );
 
                 apply.addEventListener("click", () => {
-                    current = clone(item);
+                    current = clone(item); locked.clear(); roleChoices={};
 
                     activePreset = Object.keys(PRESETS).find(name =>
                         combinationKey(PRESETS[name]) === key
                     ) || null;
 
+                    resetEditorBaseline();
                     render();
                     showToast("Favorite applied.");
                 });
@@ -1594,7 +1846,7 @@
 
             if (persist && !writeStorage(
                 STORAGE_KEYS.settings,
-                { theme: dark ? "dark" : "light" }
+                { theme: dark ? "dark" : "light", shortcuts: shortcutsEnabled }
             )) {
                 showToast("Theme changed. Preference could not be saved.");
             }
@@ -1635,14 +1887,38 @@
         document.querySelectorAll(".preset").forEach(button => {
             button.addEventListener("click", () => {
                 activePreset = button.dataset.preset;
-                current = clone(PRESETS[activePreset]);
+                current = clone(PRESETS[activePreset]); locked.clear(); roleChoices={};
+                resetEditorBaseline();
 
                 render();
                 showToast(`${activePreset} aesthetic applied.`);
             });
         });
 
+        ['input','change'].forEach(type => $('baseColor').addEventListener(type, event => setBaseColor(event.target.value)));
+        $('baseHex').addEventListener('input', event => {
+            const value = event.target.value.trim().replace(/^#?/, '#');
+            if (/^#[0-9a-f]{6}$/i.test(value)) setBaseColor(value);
+        });
+        $('baseHex').addEventListener('change', event => {
+            const value = event.target.value.trim().replace(/^#?/, '#');
+            if (/^#[0-9a-f]{6}$/i.test(value)) setBaseColor(value);
+            else { event.target.setAttribute('aria-invalid','true'); showToast('Enter a six-digit HEX color, such as #6366F1.'); }
+        });
+        ['saturation','lightness'].forEach(id => ['input','change'].forEach(type => $(id).addEventListener(type,applyCustomization))); 
+        $('resetPalette').addEventListener('click',()=>{
+            current.palette = [...originalPalette];
+            activePreset = originalPreset;
+            resetEditorBaseline();
+            render();
+            showToast('Original palette restored.');
+        });
+        $('shortcutsEnabled').addEventListener('change',event=>{
+            shortcutsEnabled = event.target.checked;
+            setTheme(document.documentElement.classList.contains('theme-dark'));
+        });
         document.addEventListener("keydown", event => {
+            if (!shortcutsEnabled) return;
             if (
                 event.repeat ||
                 event.ctrlKey ||
@@ -1685,12 +1961,78 @@
         // 11. INITIALIZATION
         // =========================================================
 
+
+        // Studio state: snapshots include preview settings; favorites retain their original portable schema.
+        const studioFields=['headingSize','bodySize','headingWeight','lineHeight','letterSpacing','textAlign','customHeadline','customParagraph','previewTemplate','harmony'];
+        function snapshot(){return JSON.stringify({current,activePreset,locked:[...locked],roleChoices,fields:Object.fromEntries(studioFields.map(id=>[id,$(id).value]))});}
+        function syncStudio(){
+            $('paletteSize').value=current.palette.length;
+            $('headingSelect').value=current.fonts.heading; $('bodySelect').value=current.fonts.body;
+        }
+        function recordStudio(){
+            if(restoring)return;
+            const next=snapshot(); if(history.at(-1)!==next){history.push(next); if(history.length>100)history.shift(); future.length=0;}
+            $('undoStudio').disabled=history.length<2; $('redoStudio').disabled=!future.length;
+        }
+        function restoreStudio(value){
+            const state=JSON.parse(value); restoring=true; current=state.current; activePreset=state.activePreset;
+            locked.clear(); state.locked.forEach(i=>locked.add(i)); roleChoices=state.roleChoices;
+            Object.entries(state.fields).forEach(([id,v])=>$(id).value=v); resetEditorBaseline(); render(false); restoring=false;
+            $('undoStudio').disabled=history.length<2; $('redoStudio').disabled=!future.length;
+        }
+        function generateStudioPalette(){
+            const n=Number($('paletteSize').value)||current.palette.length;
+            let mode=$('harmony').value;
+            let result;
+            if(mode==='curated'){
+                const pool=getRandomPalette(current.palette); result=Array.from({length:n},(_,i)=>{
+                    if(n===pool.length)return pool[i]; const pos=i*(pool.length-1)/(n-1), a=hexToHsl(pool[Math.floor(pos)]),b=hexToHsl(pool[Math.ceil(pos)]),t=pos%1;
+                    return hslToHex(a[0]+(((b[0]-a[0]+540)%360)-180)*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t);
+                });
+            }else{
+                const modes=['Monochromatic','Analogous','Complementary','Split-complementary','Triadic','Tetradic','Pastel','Earthy','Vibrant','Neutral'];
+                if(mode==='random')mode=randomItem(modes);
+                const offsets={Monochromatic:[0],Analogous:[-35,0,35],Complementary:[0,180],'Split-complementary':[0,150,210],Triadic:[0,120,240],Tetradic:[0,90,180,270],Pastel:[0,35,100],Earthy:[0,25,55],Vibrant:[0,120,240],Neutral:[0,15,30]}[mode];
+                const h=mode==='Earthy'?20+Math.random()*55:Math.random()*360;
+                result=Array.from({length:n},(_,i)=>hslToHex(h+offsets[i%offsets.length],mode==='Neutral'?.05+Math.random()*.12:mode==='Earthy'?.25+Math.random()*.35:mode==='Vibrant'?.75+Math.random()*.23:.35+Math.random()*.45,mode==='Pastel'?.73+Math.random()*.2:.18+.68*i/(n-1)));
+            }
+            return result.map((c,i)=>locked.has(i)&&current.palette[i]?current.palette[i]:c);
+        }
+        function renderStudioDetails(){
+            const size=$('headingSize').value, body=$('bodySize').value;
+            $('headingSizeOut').textContent=size+'px'; $('bodySizeOut').textContent=body+'px';
+            elements.heading.textContent=$('customHeadline').value; elements.paragraph.textContent=$('customParagraph').value;
+            elements.heading.style.fontSize=`clamp(24px, 7vw, ${size}px)`; elements.heading.style.fontWeight=$('headingWeight').value;
+            elements.heading.style.letterSpacing=$('letterSpacing').value+'px'; elements.paragraph.style.fontSize=body+'px'; elements.paragraph.style.lineHeight=$('lineHeight').value; elements.preview.style.textAlign=$('textAlign').value;
+            const demo=$('practicePreview'), mode=$('previewTemplate').value; demo.dataset.template=mode;
+            const templates={landing:['studio.','Work · About · Contact','Made with intention','Ideas worth sharing.','Thoughtful design for everyday experiences.','Get started →','Learn more','01 / Explore','02 / Create'],dashboard:['overview.','Reports · Settings','Weekly report','Your progress at a glance.','Track activity and discover trends across your workspace.','View report','Filter','Active projects','Recent activity'],shop:['objects.','Shop · Cart','New collection','Everyday essentials.','Discover thoughtfully made objects for your space.','Shop now','Browse','Featured products','New arrivals'],editorial:['journal.','Stories · Archive','The latest issue','A different perspective.','Ideas, stories and thoughtful observations.','Read story','All articles','Culture','Design'],portfolio:['folio.','Work · About','Available for work','Design with purpose.','A selection of projects and creative explorations.','View work','Contact','Selected project','About me']};
+            const t=templates[mode]; ['.demo-brand','.demo-nav span:last-child','.demo-pill','.demo-hero h3','.demo-hero p','.demo-action','.demo-secondary','.demo-card:first-child h4','.demo-card:last-child h4'].forEach((sel,i)=>demo.querySelector(sel).textContent=t[i]);
+            demo.querySelectorAll('.demo-art span').forEach((el,i)=>el.style.height=mode==='dashboard'?(35+i*13)+'px':'');
+            const roleBox=$('roleControls');
+            const labels={bg:'Background',nav:'Navigation',accent:'Primary action',support:'Secondary action',surface:'Card surface'};
+            roleBox.replaceChildren(...Object.entries(labels).map(([role,label])=>{const wrap=createElement('label','',label), select=document.createElement('select'); select.add(new Option('Automatic','')); current.palette.forEach((c,i)=>select.add(new Option(`${i+1}: ${c}`,i))); select.value=current.palette[roleChoices[role]]?String(roleChoices[role]):''; select.addEventListener('change',()=>{if(select.value==='')delete roleChoices[role];else roleChoices[role]=Number(select.value);renderPractice(current); renderStudioDetails(); roleBox.querySelectorAll('select')[Object.keys(labels).indexOf(role)].focus(); recordStudio();});wrap.append(select);return wrap;}));
+            $('roleReport').textContent=Object.entries(labels).map(([role,label])=>{const color=demo.style.getPropertyValue('--demo-'+role);return `${label}: ${checkContrast(color,readableText(color)).ratio.toFixed(2)}:1 AA pass`;}).join(' · ');
+            recordStudio();
+        }
+        Object.keys(FONT_CATALOG).sort().forEach(font=>{ $('headingSelect').add(new Option(font,font)); $('bodySelect').add(new Option(font,font)); });
+        ['headingSelect','bodySelect'].forEach((id,i)=>$(id).addEventListener('change',()=>{current.fonts[i?'body':'heading']=$(id).value;activePreset=null; originalPreset=null;render(false);}));
+        $('fontsOnly').addEventListener('click',()=>{current.fonts=pickFontPair(current.fonts);activePreset=null;originalPreset=null;render();});
+        $('colorsOnly').addEventListener('click',()=>{current.palette=generateStudioPalette();activePreset=null;resetEditorBaseline();render();});
+        $('paletteSize').addEventListener('change',()=>{const n=Number($('paletteSize').value); const next=current.palette.slice(0,n); while(next.length<n){const [h,s,l]=hexToHsl(next.at(-1));next.push(hslToHex(h+35,Math.max(.2,s),.25+Math.random()*.5));} current.palette=next; [...locked].forEach(i=>{if(i>=n)locked.delete(i);});Object.keys(roleChoices).forEach(k=>{if(roleChoices[k]>=n)delete roleChoices[k];});activePreset=null;resetEditorBaseline();render();});
+        $('harmony').addEventListener('change',recordStudio);
+        studioFields.filter(id=>id!=='harmony').forEach(id=>$(id).addEventListener('input',()=>{renderStudioDetails();}));
+        $('autoRoles').addEventListener('click',()=>{roleChoices={};render(false);});
+        $('undoStudio').addEventListener('click',()=>{if(history.length>1){future.push(history.pop());restoreStudio(history.at(-1));}});
+        $('redoStudio').addEventListener('click',()=>{if(future.length){history.push(future.pop());restoreStudio(history.at(-1));}});
+
         const settings = readStorage(STORAGE_KEYS.settings, {});
 
         setTheme(settings?.theme === "dark", false);
 
         $("currentYear").textContent = new Date().getFullYear();
 
+        $("shortcutsEnabled").checked = shortcutsEnabled;
+        resetEditorBaseline();
         renderFavorites();
         render();
     </script>
